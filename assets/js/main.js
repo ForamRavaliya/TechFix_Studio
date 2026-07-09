@@ -1,7 +1,16 @@
 // Shared interactions for TechFix Studio static pages.
 document.addEventListener("DOMContentLoaded", () => {
+  const siteHeader = document.querySelector(".site-header");
   const menuToggle = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
+
+  const updateHeaderState = () => {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle("scrolled", window.scrollY > 10);
+  };
+
+  updateHeaderState();
+  window.addEventListener("scroll", updateHeaderState, { passive: true });
 
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
